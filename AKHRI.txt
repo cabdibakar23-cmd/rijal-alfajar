@@ -1,0 +1,17 @@
+RIJAALUL FAJR
+
+Fur: marka hore faylka zip-ka kala saar, kadibna fur index.html (browser).
+"Ku sii soco marti ahaan" wuxuu shaqeynayaa Firebase la'aan.
+
+SI EMAIL IYO GOOGLE LOOGU GALO:
+1. console.firebase.google.com -> samee project cusub.
+2. Authentication -> Sign-in method: daar Email/Password iyo Google.
+3. Project settings -> Your apps -> Web: koobiyee firebaseConfig.
+4. index.html ku fur qoraal tifaftire, raadi "HALKAN KU DHEJI", ku beddel qiimayaasha.
+5. Ku daabac Netlify ama Firebase Hosting.
+6. Authentication -> Settings -> Authorized domains: ku dar cinwaanka website-kaaga.
+
+OGOW:
+- Gambaleelka iyo xusuusintu waxay shaqeeyaan oo keliya marka bogga furan yahay.
+- Xogta (streak iyo jadwal) waxay ku kaydsan tahay qalabka.
+- Waqtiyada Fajar waa qiyaas; isbarbar dhig masjidkaaga.

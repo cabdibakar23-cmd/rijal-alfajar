@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="so">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}body{margin:0}</style>
+<title>Rijaalul Fajr</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark}
+
+    :root {
+      --bg-deep: #060918;
+      --bg-mid: #0c132d;
+      --card-glass: rgba(16, 24, 52, 0.68);
+      --card-border: rgba(251, 191, 36, 0.16);
+      --amber-primary: #f59e0b;
+      --amber-light: #fcd34d;
+      --gold-glow: rgba(245, 158, 11, 0.35);
+      --emerald-done: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.3);
+      --rose-break: #f43f5e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding: 20px max(16px, env(safe-area-inset-right, 0px)) 60px max(16px, env(safe-area-inset-left, 0px));
+    }
+
+    /* Animated Starry Horizon Canvas */
+    #sky-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle Islamic Geometric Watermark */
+    .geometric-bg {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 580px;
+      height: 580px;
+      opacity: 0.045;
+      z-index: 0;
+      pointer-events: none;
+      animation: slowSpin 140s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to { transform: translateX(-50%) rotate(360deg); }
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Top Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 4px;
+    }
+
+    .brand-so {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 30%, #fcd34d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--amber-light);
+      text-shadow: 0 0 20px rgba(251, 191, 36, 0.35);
+    }
+
+    /* Glassmorphic Card Base */
+    .glass-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Hero Dawn Card */
+    .hero-card {
+      background: linear-gradient(180deg, rgba(19, 28, 64, 0.85) 0%, rgba(45, 28, 58, 0.78) 65%, rgba(180, 83, 9, 0.28) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 24px;
+      padding-bottom: 20px;
+    }
+
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 85%;
+      height: 80px;
+      background: radial-gradient(ellipse at center, rgba(251, 146, 60, 0.45) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--amber-light);
+      margin-bottom: 12px;
+    }
+
+    .arc-wrapper {
+      position: relative;
+      width: 260px;
+      height: 145px;
+      margin: 0 auto 4px;
+    }
+
+    .arc-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .time-overlay {
+      position: absolute;
+      bottom: 6px;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+
+    .fajr-time {
+      font-size: 3.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 0 4px 25px rgba(251, 191, 36, 0.35);
+    }
+
+    .countdown-text {
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .hero-subgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sub-pill {
+      background: rgba(9, 13, 30, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .sub-pill-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sub-pill-val {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-done);
+      box-shadow: 0 0 10px var(--emerald-done);
+      display: inline-block;
+    }
+
+    .status-dot.off {
+      background: #64748b;
+      box-shadow: none;
+    }
+
+    /* Check-in Action Card */
+    .checkin-btn {
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      padding: 18px 20px;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
+      color: #090d16;
+      box-shadow: 0 10px 28px var(--gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .checkin-btn:hover:not(.completed) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(245, 158, 11, 0.5);
+    }
+
+    .checkin-btn:active {
+      transform: scale(0.98);
+    }
+
+    .checkin-btn.completed {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 28px var(--emerald-glow);
+    }
+
+    .helper-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* Streak & Calendar Card */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .streak-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: rgba(9, 14, 34, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      padding: 14px 8px;
+      text-align: center;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .stat-box.active-streak {
+      border-color: rgba(251, 191, 36, 0.4);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.14) 0%, rgba(9, 14, 34, 0.75) 100%);
+    }
+
+    .stat-number {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--amber-light);
+      line-height: 1.1;
+    }
+
+    .stat-box:not(.active-streak) .stat-number {
+      color: #f8fafc;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    .motivation-banner {
+      background: rgba(251, 191, 36, 0.08);
+      border-left: 3px solid var(--amber-primary);
+      padding: 10px 12px;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.82rem;
+      color: #fde68a;
+      margin-bottom: 18px;
+    }
+
+    .motivation-banner.broken {
+      background: rgba(244, 63, 94, 0.12);
+      border-left-color: var(--rose-break);
+      color: #fecdd3;
+    }
+
+    /* Calendar */
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.025);
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .cal-day.muted {
+      color: #475569;
+      background: transparent;
+    }
+
+    .cal-day.today {
+      border: 1.5px solid var(--amber-light);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
+    }
+
+    .cal-day.prayed {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(5, 150, 105, 0.45));
+      border: 1px solid rgba(16, 185, 129, 0.6);
+      color: #ecfdf5;
+    }
+
+    .cal-day.missed {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px dashed rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+
+    /* Simulation Controls for Testing Streak Lifecycle */
+    .demo-controls {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    body{align-items:flex-start}.app-container>*{flex-shrink:0}
+    .chip-btn{flex:1;min-width:120px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#e2e8f0;border-radius:12px;padding:10px;font:600 .78rem inherit;font-family:inherit;cursor:pointer}
+    .chip-btn:hover{border-color:var(--amber-light)}
+    .time-overlay,.fajr-time,.countdown-text,.stat-number,.cal-day{font-variant-numeric:tabular-nums}
+    .hero-card .location-pill,.arc-wrapper{position:relative;z-index:2}
+    .checkin-btn:disabled:not(.completed){opacity:.55;cursor:default;transform:none;box-shadow:none}
+    .text-btn{display:block;margin:10px auto 0;background:none;border:0;color:var(--text-muted);text-decoration:underline;font:inherit;font-size:.8rem;cursor:pointer}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+    label{display:flex;flex-direction:column;gap:5px;font-size:.74rem;color:var(--text-muted);min-width:0}
+    select,input{width:100%;min-width:0;background:#0a1028;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px;color:var(--text-main);font:inherit;font-size:.85rem}
+    .saved{font-size:.74rem;color:var(--text-muted);margin-top:12px;text-align:center}
+    button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--amber-light);outline-offset:2px}
+    @media(max-width:380px){.fields{grid-template-columns:1fr}}
+    #ring{position:fixed;inset:0;z-index:20;background:linear-gradient(180deg,#060918,#2d1c3a 65%,#b45309);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;text-align:center;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px))}
+    #ring>*{width:100%;max-width:400px}
+    #ring .brand-ar{font-size:2.5rem}
+    @media(prefers-reduced-motion:reduce){.geometric-bg{animation:none}}
+:root{--glass-bg:rgba(14,22,50,.72);--glass-border:rgba(251,191,36,.22);--gold:#f59e0b;--gold-light:#fde68a;--gold-glow:rgba(245,158,11,.36);--text-primary:#f8fafc;--text-secondary:#94a3b8}
+    /* Ambient Dawn Glow */
+    .dawn-aura {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 680px;
+      height: 360px;
+      background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.16) 0%, rgba(56, 189, 248, 0.06) 45%, transparent 72%);
+      filter: blur(24px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Main Auth Shell */
+    .auth-wrapper {
+      width: 100%;
+      max-width: 430px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .auth-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 28px 24px 26px;
+      box-shadow:
+        0 25px 60px rgba(2, 6, 23, 0.78),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+        0 0 45px rgba(245, 158, 11, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Corner Islamic Geometric Accents */
+    .corner-ornament {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .corner-ornament.tl { top: 10px; left: 10px; }
+    .corner-ornament.tr { top: 10px; right: 10px; transform: scaleX(-1); }
+
+    /* Brand Header */
+    .brand-header {
+      text-align: center;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .crescent-badge {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.18), rgba(15, 23, 42, 0.85));
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .crescent-badge:hover {
+      transform: scale(1.06) rotate(-6deg);
+      box-shadow: 0 14px 34px rgba(245, 158, 11, 0.38);
+    }
+
+    .crescent-badge svg {
+      width: 34px;
+      height: 34px;
+      fill: var(--gold-light);
+      filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.55));
+    }
+
+    .title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 25%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
+    }
+
+    .brand-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    .input-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .fajr-hint {
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      font-size: 0.95rem;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      background: rgba(6, 10, 26, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 15px;
+      padding: 13px 42px 13px 40px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: all 0.22s ease;
+    }
+
+    .form-select {
+      padding-right: 14px;
+      cursor: pointer;
+    }
+
+    .form-input::placeholder {
+      color: #64748b;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--gold);
+      background: rgba(9, 15, 38, 0.95);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+    }
+
+    /* Primary Submit CTA */
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #070b17;
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #d97706 100%);
+      box-shadow: 0 12px 28px var(--gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(245, 158, 11, 0.48);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Divider & Quick Guest/Demo Option */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0 14px;
+      color: #64748b;
+      font-size: 0.74rem;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .guest-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 15px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .guest-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .auth-wrapper{margin:auto}
+    .input-label{flex-direction:row}.auth-footer{text-align:center;margin-top:16px;font-size:.73rem;color:var(--text-secondary)}
+    .crescent-badge{cursor:default}.crescent-badge:hover{transform:none}
+    .input-icon{z-index:1}
+    .form-input,.form-select{padding-right:14px}
+    .user-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.88rem;padding:0 4px}
+    .user-bar span{min-width:0;overflow-wrap:anywhere}
+    .user-bar .chip-btn{flex:none;min-width:0}
+    .err{color:#fda4af;font-size:.8rem;margin-bottom:10px}
+    body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:45vh;z-index:1;pointer-events:none;background:radial-gradient(ellipse 90% 60% at 50% 100%,rgba(234,138,50,.28),transparent 70%)}
+    .top2{justify-content:flex-start;gap:12px}.who{flex:1;min-width:0}.who h1{font-size:1.25rem;font-weight:800;line-height:1.2}.who p{font-size:.72rem;color:#cbd5e1}.gold,.who p.gold{color:#fcd34d}
+    .badge{width:50px;height:50px;flex:none;border-radius:16px;display:grid;grid-auto-flow:column;place-content:center;font-size:1.6rem;color:#fcd34d;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3)}.badge sup{font-size:.85rem}
+    .arpill{font:700 1.25rem 'Amiri',serif;color:#fde68a;border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.08);border-radius:16px;padding:4px 14px;white-space:nowrap}
+    .panel{background:linear-gradient(180deg,rgba(24,32,66,.86),rgba(12,18,44,.88));border:1.5px solid rgba(251,191,36,.28);border-radius:28px;padding:20px;box-shadow:0 18px 40px rgba(2,6,23,.6)}
+    .hero{text-align:center;background:linear-gradient(180deg,rgba(28,34,66,.9),rgba(18,22,52,.9) 55%,rgba(78,46,56,.85))}
+    .hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:24px}
+    .loc{display:flex;align-items:center;gap:8px;text-align:left;font-size:.8rem;font-weight:700;color:#fde68a;border:1px solid rgba(251,191,36,.25);background:rgba(8,12,30,.55);border-radius:999px;padding:8px 14px;min-width:0}
+    .loc i{width:8px;height:8px;flex:none;border-radius:50%;background:#f59e0b}
+    .now{font:600 .78rem ui-monospace,monospace;letter-spacing:.12em;background:rgba(8,12,30,.65);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:6px 12px;font-variant-numeric:tabular-nums}
+    .countdown-text.gold{color:#fde68a;font-weight:700;margin-bottom:16px}
+    .line{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(8,12,30,.55);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:12px 18px;margin-top:10px;font-size:.84rem;min-height:56px}
+    .line b{text-align:right}.ico{font-size:1.2rem}
+    .checkin-btn{background:linear-gradient(180deg,#fde047,#fbbf24 45%,#e08a06);box-shadow:0 5px 0 #92400e,0 14px 30px var(--gold-glow)}
+    .checkin-btn.completed{box-shadow:0 5px 0 #065f46,0 14px 30px var(--emerald-glow)}
+    .panel>.helper-note{margin-top:18px}
+    .tag{font-size:.72rem;font-weight:700;color:#fcd34d;border:1px solid rgba(251,191,36,.3);background:rgba(251,191,36,.08);border-radius:999px;padding:5px 12px}
+    .tag.grey{color:#94a3b8;border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.04)}.tag.on{color:#6ee7b7}
+    .stat-label{margin:0 0 6px}
+    .banner,.inner{background:rgba(6,10,28,.7);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:14px;margin-bottom:14px}
+    .banner{font-size:.84rem;color:#fde68a}.banner.broken{color:#fecdd3;border-color:rgba(244,63,94,.45)}
+    .month{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:#fcd34d;font-size:.9rem}
+    .month button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#e2e8f0;cursor:pointer;font-size:1.1rem}.month button:disabled{opacity:.35;cursor:default}
+    .demo{display:flex;flex-direction:column;gap:9px;margin:0}
+    .demo-title{font-size:.72rem;font-weight:700;letter-spacing:.04em;color:#94a3b8}
+    .demo button,.wide{width:100%;border-radius:14px;padding:12px;font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:#e2e8f0}
+    .demo .d1{background:rgba(16,185,129,.16);border-color:rgba(16,185,129,.35);color:#a7f3d0}
+    .demo .d2{background:rgba(244,63,94,.16);border-color:rgba(244,63,94,.35);color:#fecdd3}
+    .arm::before{content:"";width:10px;height:10px;border-radius:50%;background:rgba(9,13,22,.65)}.arm.completed::before{background:#fff}
+    .warn{display:flex;gap:12px;margin-top:20px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.28);border-radius:18px;padding:14px;font-size:.8rem;line-height:1.65;color:#cbd5e1}
+    .warn i{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-content:center;font-style:normal;font-weight:800;color:#fcd34d;background:rgba(251,191,36,.2)}.warn b{color:#fcd34d}
+    .panel .fields{grid-template-columns:1fr}.panel select{padding:13px;border-radius:16px;background-color:#060a1c}
+    .stepper{display:flex;align-items:center;gap:8px;background:#060a1c;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:6px;margin-top:-5px}
+    .stepper button{width:44px;height:38px;flex:none;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.05);color:#fcd34d;font-size:1.2rem;cursor:pointer}
+    .stepper span{flex:1;display:flex;justify-content:center;align-items:center;gap:4px;font-size:.78rem;color:#94a3b8}
+    .stepper input{width:3.5em;border:0;background:none;padding:0;text-align:right;font-weight:800;font-size:1rem;appearance:textfield;-moz-appearance:textfield}.stepper input::-webkit-inner-spin-button{display:none}
+    .wide{margin-top:4px;background:rgba(8,12,30,.6)}.wide+.wide{margin-top:10px}.wide.amber{background:rgba(180,83,9,.3);border-color:rgba(251,191,36,.4);color:#fde68a}
+    #app{padding-bottom:96px}.view[hidden]{display:none}.view{display:flex;flex-direction:column;gap:18px}
+    .muted{font-size:.8rem;color:#94a3b8;line-height:1.5}
+    .track{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:12px}.track div{height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#10b981);transition:width .3s}
+    .form{display:flex;flex-direction:column;gap:8px}.form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    textarea{width:100%;min-width:0;background:#0a1028;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:11px;color:#f8fafc;font:inherit;font-size:.85rem;resize:vertical}
+    .form .remind{flex-direction:row;justify-content:space-between;align-items:center;gap:10px;background:#060a1c;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;margin:4px 0;color:#e2e8f0}.form .remind input{width:20px;height:20px;flex:none;accent-color:#fbbf24}
+    .filters{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.filters button{border:1px solid rgba(255,255,255,.08);background:rgba(8,12,30,.8);color:#cbd5e1;border-radius:12px;padding:9px 13px;font-family:inherit;font-size:.75rem;font-weight:700;cursor:pointer}.filters button.on{background:#fbbf24;color:#070b17}.filters span{margin-left:auto;font-size:.72rem;color:#94a3b8}
+    .plan{display:flex;gap:12px;background:rgba(12,18,44,.9);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:16px}.plan.done{opacity:.65;border-color:rgba(16,185,129,.35)}
+    .tick{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid #94a3b8;background:none;color:#fff;font-weight:800;cursor:pointer}.plan.done .tick{background:#10b981;border-color:#10b981}
+    .plan .body{flex:1;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.plan h3{font-size:.92rem}.plan.done h3{text-decoration:line-through;color:#94a3b8}.plan p{font-size:.8rem;color:#94a3b8}
+    .chips{display:flex;gap:7px;flex-wrap:wrap}.chips span,.try{font-size:.7rem;font-weight:700;border-radius:99px;padding:5px 11px;border:1px solid rgba(255,255,255,.1);background:rgba(8,12,30,.7)}
+    .try{color:#fde68a;border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.1);font-family:inherit;cursor:pointer}
+    .del{width:30px;height:30px;flex:none;border-radius:10px;border:0;background:rgba(255,255,255,.06);color:#94a3b8;cursor:pointer}
+    .empty{text-align:center;color:#94a3b8;font-size:.82rem;padding:18px}
+    .nav{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:calc(100% - 32px);max-width:408px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:7px;background:rgba(10,15,38,.95);border:1px solid rgba(251,191,36,.28);border-radius:26px;box-shadow:0 18px 40px rgba(2,6,23,.85)}
+    .nav button{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid transparent;border-radius:20px;background:none;color:#94a3b8;font-family:inherit;font-size:.75rem;font-weight:700;padding:9px;cursor:pointer}
+    .nav button.on{color:#fcd34d;border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.14);box-shadow:inset 0 3px 0 -1px #fcd34d}
+    #toast{position:fixed;z-index:15;left:16px;right:16px;max-width:408px;margin:auto;top:calc(12px + env(safe-area-inset-top,0px));background:#0d1533;border:1px solid rgba(16,185,129,.5);border-radius:16px;padding:13px 16px;font-size:.82rem;font-weight:700}
+    #remind{position:fixed;inset:0;z-index:19;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center;padding:24px;background:radial-gradient(circle,#1c1948,#040714);overflow-wrap:anywhere}#remind>*{width:100%;max-width:340px}#remind .big{font-size:3rem}#remind .chip-btn{flex:none}
+    @media(max-width:360px){.form .two{grid-template-columns:1fr}}
+    .top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .top-name{flex:1;min-width:0}.top-name p{font-size:.76rem;color:var(--text-secondary)}.top .brand-title{font-size:1.2rem}
+    .moon{width:52px;height:52px;flex:none;border-radius:18px;display:grid;grid-auto-flow:column;place-content:center;font-size:1.7rem;color:var(--gold-light);background:rgba(251,191,36,.14);border:1px solid var(--glass-border)}
+    .moon sup{font-size:.9rem}
+    .ar-pill{font:700 1.3rem 'Amiri',serif;color:var(--gold-light);border:1px solid var(--glass-border);background:rgba(251,191,36,.1);border-radius:999px;padding:2px 14px;white-space:nowrap}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;background:#060a1a;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:5px;margin-bottom:22px}
+    .tabs button{border:0;background:none;color:var(--text-secondary);font:700 .8rem inherit;font-family:inherit;padding:12px 4px;border-radius:14px;cursor:pointer}
+    .tabs button.on{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#070b17}
+    .welcome{font-size:1.45rem;font-weight:800;margin-bottom:6px}.auth-card .brand-subtitle{margin-bottom:20px}
+    .eye{position:absolute;right:10px;background:none;border:0;cursor:pointer;padding:6px}
+    #pass{padding-right:48px}
+    .opts{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:.8rem}
+    .opts label{flex-direction:row;align-items:center;gap:8px;font-size:.8rem;color:#cbd5e1}
+    .opts input{width:18px;height:18px;accent-color:#fbbf24}
+    .opts button{background:none;border:0;color:var(--gold-light);font:600 .8rem inherit;font-family:inherit;cursor:pointer;text-align:right}
+</style>
+
+</head>
+<body>
+<canvas id="sky-canvas" aria-hidden="true"></canvas>
+<svg class="geometric-bg" viewBox="-100 -100 200 200" fill="none" stroke="#fcd34d" stroke-width=".6" aria-hidden="true">
+ <g id="geo"><rect x="-62" y="-62" width="124" height="124"/><rect x="-62" y="-62" width="124" height="124" transform="rotate(45)"/></g>
+ <use href="#geo" transform="scale(.7) rotate(22.5)"/><use href="#geo" transform="scale(.42)"/><circle r="92"/><circle r="62"/>
+</svg>
+<div class="dawn-aura"></div>
+<div class="auth-wrapper" id="auth" hidden>
+ <div class="top">
+  <div class="moon" aria-hidden="true">☾<sup>+</sup></div>
+  <div class="top-name"><h1 class="brand-title">Rijaalul Fajr</h1><p>Joogtaynta Salaadda Subax</p></div>
+  <div class="ar-pill" lang="ar" dir="rtl">رجال الفجر</div>
+ </div>
+ <div class="auth-card">
+  <div class="tabs"><button type="button" id="tIn" class="on">Gal (Login)</button><button type="button" id="tUp">Isdiiwaangeli (Signup)</button></div>
+  <h2 class="welcome" id="wTitle">Ku soo dhowow mar kale</h2>
+  <p class="brand-subtitle" id="wText">Soo gal akoonkaaga si aad ula socoto streak-gaaga Salaadda Subax.</p>
+  <form id="signup" novalidate>
+    <div class="input-group up" hidden><label class="input-label" for="name">Magacaaga</label>
+      <div class="input-box"><span class="input-icon">👤</span><input class="form-input" id="name" maxlength="40" autocomplete="name" placeholder="Qor magacaaga"></div></div>
+    <div class="input-group up" hidden><label class="input-label" for="acity"><span>Magaaladaada</span><span class="fajr-hint" id="preview"></span></label>
+      <div class="input-box"><span class="input-icon">📍</span><select class="form-select" id="acity"></select></div></div>
+    <div class="input-group"><label class="input-label" for="email">Email</label>
+      <div class="input-box"><span class="input-icon">✉️</span><input class="form-input" id="email" type="email" autocomplete="email" placeholder="tusaale@email.com"></div></div>
+    <div class="input-group"><label class="input-label" for="pass">Eraysirta (Password)</label>
+      <div class="input-box"><span class="input-icon">🔒</span><input class="form-input" id="pass" type="password" autocomplete="current-password" placeholder="Geli eraysirtaada"><button type="button" class="eye" id="eye" aria-label="Muuji ama qari eraysirta">👁️</button></div></div>
+    <div class="opts"><label><input type="checkbox" id="remember" checked><span>I xusuuso</span></label><button type="button" id="forgot">Password-ka ma ilowday?</button></div>
+    <p class="err" id="err" role="alert" hidden></p>
+    <button class="submit-btn" type="submit" id="go">Soo Gal →</button>
+    <div class="divider">AMA</div>
+    <button class="guest-btn" type="button" id="google">Ku gal Google</button>
+    <button class="text-btn" type="button" id="guest">Ku sii soco marti ahaan</button>
+  </form>
+ </div>
+ <div class="auth-footer">Rijaalul Fajr • Ilaali Salaadda Subax maalin kasta</div>
+</div>
+<main class="app-container" id="app" hidden>
+<header class="top2">
+  <div class="badge" aria-hidden="true">☾<sup>+</sup></div>
+  <div class="who"><h1>Rijaalul Fajr</h1><p class="gold" id="greg"></p><p id="hijri"></p></div>
+  <div class="arpill" lang="ar" dir="rtl">رجال الفجر</div>
+</header>
+<div class="user-bar"><span id="hello"></span><button class="chip-btn" id="logout">Ka bax</button></div>
+
+<div class="view" id="view-subax">
+<div class="panel hero">
+  <div class="hero-top"><div class="loc"><i></i><span id="where"></span></div><div class="now" id="now"></div></div>
+  <div class="arc-wrapper">
+    <svg class="arc-svg" viewBox="0 0 260 145" fill="none" aria-hidden="true">
+      <defs><linearGradient id="ag" gradientUnits="userSpaceOnUse" x1="10" y1="140" x2="130" y2="10"><stop stop-color="#8b5cf6"/><stop offset=".55" stop-color="#f59e0b"/><stop offset="1" stop-color="#fde047"/></linearGradient></defs>
+      <path d="M10 140A120 130 0 0 1 250 140" stroke="rgba(255,255,255,.13)" stroke-width="8" stroke-linecap="round"/>
+      <path id="arc" d="M10 140A120 130 0 0 1 250 140" stroke="url(#ag)" stroke-width="8" stroke-linecap="round"/>
+      <circle id="orb" r="8" fill="#fde047"/>
+    </svg>
+    <div class="time-overlay"><div class="fajr-time" id="fajr">--:--</div></div>
+  </div>
+  <div class="countdown-text gold" id="count"></div>
+  <div class="line"><span class="ico" aria-hidden="true">🌅</span><b id="sunrise"></b></div>
+  <div class="line"><span class="status-dot off" id="dot"></span><b id="alarmAt"></b></div>
+</div>
+
+<div class="panel">
+  <button class="checkin-btn" id="check"></button>
+  <button class="text-btn" id="undo" hidden>Ka noqo calaamadda maanta</button>
+  <p class="helper-note" id="checkNote"></p>
+</div>
+
+<div class="panel">
+  <div class="section-header"><h2 class="section-title">Streak-gaaga</h2><span class="tag">Joogtayn Subax</span></div>
+  <div class="streak-stats">
+    <div class="stat-box active-streak"><div class="stat-label">🔥 Hadda</div><div class="stat-number" id="cur">0</div></div>
+    <div class="stat-box"><div class="stat-label">👑 Ugu dheeraa</div><div class="stat-number" id="best">0</div></div>
+    <div class="stat-box"><div class="stat-label">🌙 Wadarta</div><div class="stat-number" id="total">0</div></div>
+  </div>
+  <div class="banner" id="msg"></div>
+  <div class="inner">
+    <div class="month"><button type="button" id="prev" aria-label="Bishii hore">‹</button><b id="month"></b><button type="button" id="next" aria-label="Bisha xigta">›</button></div>
+    <div class="cal-weekdays"><span>Sab</span><span>Axd</span><span>Isn</span><span>Tal</span><span>Arb</span><span>Kha</span><span>Jim</span></div>
+    <div class="cal-grid" id="grid"></div>
+  </div>
+  <div class="inner demo">
+    <div class="demo-title">TIJAABI NIDAAMKA STREAK-GA (DEMO)</div>
+    <button type="button" class="d1" data-demo="add">Ku dar maalin (+1)</button>
+    <button type="button" class="d2" data-demo="break">Tijaabi maalin la waayay (Jabi Streak)</button>
+    <button type="button" class="d3" data-demo="reset">Dib u celi (Reset)</button>
+  </div>
+  <p class="saved" id="saved"></p>
+</div>
+
+<div class="panel">
+  <div class="section-header"><h2 class="section-title">Gambaleelka</h2><span class="tag grey" id="armTag">Dansan</span></div>
+  <button class="checkin-btn arm" id="arm">Daar gambaleelka</button>
+  <div class="warn"><i aria-hidden="true">!</i><p><b>Muhiim:</b> gambaleelku wuxuu yeerayaa oo keliya marka boggani furan yahay. Habeenkii bogga ha furnaado, telefoonka ku xir dabka, shaashadda ha xirin, codkana kor u qaad. Waxaa fiican inaad alarm-ka telefoonka na kaydsato.</p></div>
+  <div class="fields">
+    <label>Magaalada<select id="city"></select></label>
+    <label>Xisaabinta<select id="method"><option value="18">Muslim World League (18°)</option><option value="18.5">Umm al-Qura (18.5°)</option><option value="15">ISNA (15°)</option></select></label>
+    <label>Goorta uu yeerayo<select id="offset"><option value="-15">15 daqiiqo kahor Fajar</option><option value="0">Marka Fajar galo</option><option value="10">10 daqiiqo kadib</option><option value="20">20 daqiiqo kadib</option></select></label>
+    <label for="adjust">Sax waqtiga (daqiiqo, sida masjidkaaga)</label>
+    <div class="stepper"><button type="button" data-step="-1" aria-label="Ka jar daqiiqo">−</button><span><input id="adjust" type="number" min="-60" max="60" step="1"> daqiiqo</span><button type="button" data-step="1" aria-label="Ku dar daqiiqo">+</button></div>
+  </div>
+  <button type="button" class="wide" id="test">Tijaabi codka</button>
+  <button type="button" class="wide amber" id="live">🔔 Tijaabi Gambaleelka Tooska ah</button>
+</div>
+<p class="saved">Waqtiyada waa xisaab qiyaas ah. Isbarbar dhig jadwalka masjidka kuu dhow.</p>
+</div>
+
+<div class="view" id="view-jadwal" hidden>
+  <div class="panel">
+    <div class="section-header"><h2 class="section-title">📝 Jadwalka Maanta</h2><span class="tag" id="pCount"></span></div>
+    <p class="muted">Ku qor qorshayaashaada maalinlaha ah, si laguu xusuusiyo marka waqtigu gaaro.</p>
+    <div class="track"><div id="pBar"></div></div>
+  </div>
+  <form class="panel form" id="planForm" novalidate>
+    <label for="pTitle">Cinwaanka qorshaha</label><input id="pTitle" maxlength="80" placeholder="Tusaale: Akhrinta 1 juz">
+    <label for="pNote">Faahfaahin</label><textarea id="pNote" rows="2" maxlength="300" placeholder="Wixii aad rabto inaad xusuusnaato"></textarea>
+    <div class="two"><label>Waqtiga xusuusinta<input type="time" id="pTime" value="08:00"></label>
+    <label>Qaybta<select id="pCat"><option>🕌 Cibaado</option><option>📚 Waxbarasho</option><option>💼 Shaqo</option><option>✨ Guud</option></select></label></div>
+    <label class="remind">🔔 I xusuusi marka waqtiga la gaaro<input type="checkbox" id="pRemind" checked></label>
+    <p class="err" id="pErr" role="alert" hidden>Fadlan qor cinwaanka qorshaha.</p>
+    <button type="submit" class="checkin-btn">+ Ku dar Jadwalka</button>
+  </form>
+  <div class="filters"><button type="button" data-f="all" class="on">Dhammaan</button><button type="button" data-f="wait">Sugaya</button><button type="button" data-f="done">La dhammeeyay</button><span id="pTotal"></span></div>
+  <div class="view" id="plans"></div>
+  <p class="saved">Calaamadaha ✓ maalin kasta dib ayay u bilaabmaan. Xusuusintu waxay shaqeysaa oo keliya marka bogga furan yahay.</p>
+</div>
+
+<nav class="nav" aria-label="Qaybaha bogga">
+  <button type="button" data-v="subax" class="on"><span aria-hidden="true">🌙</span>Subax</button>
+  <button type="button" data-v="jadwal"><span aria-hidden="true">🗓️</span>Jadwal</button>
+</nav>
+<div id="toast" role="status" hidden></div>
+</main>
+
+<div id="remind" role="alertdialog" aria-labelledby="mTitle" hidden>
+  <div class="big" aria-hidden="true">🔔</div>
+  <h2 id="mTitle"></h2><p id="mText"></p>
+  <button type="button" class="checkin-btn" id="mDone">✓ Waan dhammeeyay</button>
+  <button type="button" class="chip-btn" id="mClose">Xir xusuusinta</button>
+</div>
+
+<div id="ring" role="alertdialog" aria-labelledby="rt" hidden>
+  <div class="brand-ar" lang="ar" dir="rtl">الصلاة خير من النوم</div>
+  <h2 id="rt">Salaadu waa ka khayr badan tahay hurdada. Kac!</h2>
+  <button class="checkin-btn" id="rPray">✓ Waan tukaday</button>
+  <button class="chip-btn" style="flex:none" id="rSnooze">5 daqiiqo kadib iga celi</button>
+  <button class="chip-btn" style="flex:none" id="rStop">Waan kacay, jooji codka</button>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const CITIES=[["Muqdisho",2.0469,45.3182,"Africa/Mogadishu"],["Hargeysa",9.56,44.065,"Africa/Mogadishu"],["Boosaaso",11.2842,49.1816,"Africa/Mogadishu"],["Garoowe",8.4054,48.4845,"Africa/Mogadishu"],["Gaalkacyo",6.7697,47.4308,"Africa/Mogadishu"],["Kismaayo",-0.3582,42.5454,"Africa/Mogadishu"],["Baydhabo",3.1138,43.6498,"Africa/Mogadishu"],["Beledweyne",4.7358,45.2036,"Africa/Mogadishu"],["Burco",9.5221,45.5336,"Africa/Mogadishu"],["Jabuuti",11.5721,43.1456,"Africa/Djibouti"],["Jigjiga",9.35,42.8,"Africa/Addis_Ababa"],["Nairobi",-1.2864,36.8172,"Africa/Nairobi"],["Makka",21.4225,39.8262,"Asia/Riyadh"],["Dubai",25.2048,55.2708,"Asia/Dubai"],["Istanbul",41.0082,28.9784,"Europe/Istanbul"],["London",51.5074,-0.1278,"Europe/London"],["Stockholm",59.3293,18.0686,"Europe/Stockholm"],["Oslo",59.9139,10.7522,"Europe/Oslo"],["Minneapolis",44.9778,-93.265,"America/Chicago"],["Columbus",39.9612,-82.9988,"America/New_York"],["Toronto",43.6532,-79.3832,"America/Toronto"]];
+let S={set:{city:"Muqdisho",method:"18",offset:"0",adjust:0},setAt:0,days:{},plans:{},who:"",whoAt:0};
+const BASE="rijaal-fajr";let KEY=BASE;
+function merge(o){if(!o||typeof o!=="object")return;
+ for(const[id,p]of Object.entries(o.plans||{}))if(/^p\d+$/.test(id)&&p&&(!S.plans[id]||p.t>S.plans[id].t))S.plans[id]={t:+p.t||0,title:String(p.title||"").slice(0,80),note:String(p.note||"").slice(0,300),time:/^\d\d:\d\d$/.test(p.time)?p.time:"08:00",cat:String(p.cat||"").slice(0,30),remind:!!p.remind,done:String(p.done||""),alerted:String(p.alerted||""),del:!!p.del};if((o.whoAt||0)>S.whoAt){S.who=String(o.who||"").slice(0,40);S.whoAt=o.whoAt}
+ if((o.setAt||0)>S.setAt&&o.set){S.set={...S.set,...o.set};S.setAt=o.setAt}
+ for(const[k,v]of Object.entries(o.days||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&(!S.days[k]||v.t>S.days[k].t))S.days[k]={v:v.v?1:0,t:+v.t||0}}
+try{merge(JSON.parse(localStorage.getItem(KEY)))}catch{}
+let remote=null,saving=false,dirty=false,where="Xogtaada waxay ku kaydsan tahay qalabkan oo keliya.",localOk=true;
+function local(){try{localStorage.setItem(KEY,JSON.stringify(S));localOk=true}catch{localOk=false}}
+async function push(){dirty=true;if(!remote||saving)return;saving=true;try{while(dirty){dirty=false;await remote.set(JSON.parse(JSON.stringify(S)))}where="Xogtaada waa la kaydiyay."}catch{where="Kaydinta online-ka way fashilantay; xogta qalabkan ayay ku jirtaa."}saving=false;render()}
+function save(){local();push();render()}
+(async()=>{try{if(!window.claude)return;const[db,user]=await Promise.all([claude.use("db"),claude.use("user")]);const id=await user?.id();if(!db||!id)return;const ref=db.doc("data/users/"+id+"/fajr/state");const snap=await ref.get();if(snap.exists)merge(JSON.parse(JSON.stringify(snap.data())));remote=ref;where="Xogtaada waa la kaydiyay.";fill();local();render();if(Object.keys(S.days).length||Object.keys(S.plans).length||S.setAt||S.whoAt)push()}catch{}})();
+
+const city=()=>CITIES.find(c=>c[0]===S.set.city)||CITIES[0];
+const dayKey=(ms,tz)=>new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(ms);
+const shift=(k,n)=>new Date(Date.parse(k+"T00:00:00Z")+n*864e5).toISOString().slice(0,10);
+const clock=ms=>new Intl.DateTimeFormat("en-GB",{timeZone:city()[3],hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(Math.round(ms/6e4)*6e4);
+function sun(k){const[,lat,lng]=city(),r=Math.PI/180,base=Date.parse(k+"T00:00:00Z");
+ const D=base/864e5+2440587.5+(6-lng/15)/24-2451545,g=(357.529+.98560028*D)*r,q=((280.459+.98564736*D)%360+360)%360,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=(23.439-36e-8*D)*r;
+ const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/r/15,dec=Math.asin(Math.sin(e)*Math.sin(L));
+ const eq=((q/15-ra+36)%24)-12,noon=12-lng/15-eq;
+ const ha=a=>Math.acos((-Math.sin(a*r)-Math.sin(lat*r)*Math.sin(dec))/(Math.cos(lat*r)*Math.cos(dec)))/r/15;
+ const rise=noon-ha(.833),night=24-2*ha(.833),ang=+S.set.method,lim=rise-ang/60*night;
+ let f=noon-ha(ang);if(isNaN(f)||f<lim)f=lim;
+ return{fajr:base+f*36e5+(+S.set.adjust||0)*6e4,rise:base+rise*36e5}}
+const done=k=>S.days[k]?.v===1;
+function stats(today){let cur=0,k=done(today)?today:shift(today,-1);while(done(k)){cur++;k=shift(k,-1)}
+ const all=Object.keys(S.days).filter(done).sort();let best=0,run=0,prev="";for(const d of all){run=prev&&shift(prev,1)===d?run+1:1;best=Math.max(best,run);prev=d}
+ return{cur,best,total:all.length,first:all[0]}}
+
+let armed=false,ac=null,beeper=null,snoozeAt=0,fired="",lock=null;
+function audio(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();return ac}
+function chime(){const a=audio(),t=a.currentTime;[880,1175,880,1175].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),s=t+i*.28;o.type="square";o.frequency.value=f;g.gain.setValueAtTime(.001,s);g.gain.exponentialRampToValueAtTime(.5,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+.25);o.connect(g).connect(a.destination);o.start(s);o.stop(s+.26)})}
+function ring(){if(beeper)return;$("ring").hidden=false;chime();beeper=setInterval(chime,1600);navigator.vibrate?.([600,300,600]);tick()}
+function stop(){clearInterval(beeper);beeper=null;$("ring").hidden=true}
+async function wake(){try{lock=await navigator.wakeLock?.request("screen")}catch{}}
+document.addEventListener("visibilitychange",()=>{if(armed&&!document.hidden){wake();ac?.resume()}});
+
+function nextAlarm(now){const tz=city()[3],today=dayKey(now,tz);for(const k of[today,shift(today,1)]){const at=sun(k).fajr+(+S.set.offset)*6e4;if(now<at+18e5&&!done(k)&&fired!==k)return{k,at}}const k=shift(today,2);return{k,at:sun(k).fajr+(+S.set.offset)*6e4}}
+function left(ms){const m=Math.max(0,Math.ceil(ms/6e4));return Math.floor(m/60)+" saac "+(m%60)+" daqiiqo"}
+let shown="";
+function tick(){const now=Date.now(),tz=city()[3],today=dayKey(now,tz),t=sun(today),n=nextAlarm(now);
+ if(armed&&!beeper){if(snoozeAt&&now>=snoozeAt){snoozeAt=0;ring()}else if(!snoozeAt&&now>=n.at){fired=n.k;ring()}}
+ const nf=now<t.fajr?t:sun(shift(today,1));
+ const pf=now<t.fajr?sun(shift(today,-1)).fajr:t.fajr,p=Math.min(1,Math.max(0,(now-pf)/(nf.fajr-pf))),a=$("arc"),len=a.getTotalLength(),pt=a.getPointAtLength(len*p);a.style.strokeDasharray=len*p+" "+len;$("orb").setAttribute("cx",pt.x);$("orb").setAttribute("cy",pt.y);$("dot").classList.toggle("off",!armed);
+ dates(today,tz);$("now").textContent=new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(now);
+ $("where").textContent="Waqtiga Fajar, "+city()[0]+(now<t.fajr?" (maanta)":" (berri)");
+ $("fajr").textContent=clock(nf.fajr);$("count").textContent="Wuxuu galayaa "+left(nf.fajr-now)+" kadib";
+ $("sunrise").textContent="Qorrax soo bax: "+clock(nf.rise);
+ $("alarmAt").textContent=!armed?"Gambaleelku wuu dansan yahay":"Gambaleelku wuxuu yeerayaa "+clock(snoozeAt||nextAlarm(now).at);
+ const d=done(today),early=now<t.fajr;
+ $("check").disabled=d||early;$("check").classList.toggle("completed",d);
+ $("check").textContent=d?"✓ Maanta waad tukatay":"✓ Waan tukaday Subax";
+ $("undo").hidden=!d;
+ $("checkNote").textContent=d?"Alle ha kaa aqbalo.":early?"Badhanku wuxuu furmayaa marka Fajar galo ("+clock(t.fajr)+").":"Calaamadee kaliya markaad tukato. Haddaadan calaamadin kahor saqda dhexe, streak-gu wuu jabayaa.";
+ if(shown!==today+early){shown=today+early;render()}}
+let demo="",mo=0;
+const MONTHS=["Janaayo","Febraayo","Maarso","Abriil","May","Juun","Luulyo","Agoosto","Sebtembar","Oktoobar","Nofembar","Disembar"],DAYS=["Axad","Isniin","Talaado","Arbaco","Khamiis","Jimce","Sabti"],HIJRI=["Muxarram","Safar","Rabiicul Awwal","Rabiicul Aakhir","Jumaadal Uulaa","Jumaadal Aakhira","Rajab","Shacbaan","Ramadaan","Shawwaal","Dul Qacdah","Dul Xijjah"];
+function dates(k,tz){const d=new Date(k+"T00:00:00Z");$("greg").textContent=DAYS[d.getUTCDay()]+", "+d.getUTCDate()+" "+MONTHS[d.getUTCMonth()]+" "+d.getUTCFullYear();
+ try{const f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{timeZone:"UTC",day:"numeric",month:"numeric",year:"numeric"});if(!f.resolvedOptions().calendar.startsWith("islamic"))throw 0;const p=Object.fromEntries(f.formatToParts(d).map(x=>[x.type,x.value]));$("hijri").textContent=p.day+" "+HIJRI[p.month-1]+" "+parseInt(p.year)+" H"}catch{$("hijri").textContent=""}}
+function gate(){const inside=!!S.who;$("auth").hidden=inside;$("app").hidden=!inside;$("hello").textContent="Ku soo dhawoow, "+S.who}
+function preview(){const keep=S.set.city;S.set.city=$("acity").value;$("preview").textContent="Fajar: "+clock(sun(dayKey(Date.now(),city()[3])).fajr);S.set.city=keep}
+function render(){gate();renderPlans();const today=dayKey(Date.now(),city()[3]),real=S.days;if(demo)S.days=demo;
+ const s=stats(today),broken=!s.cur&&s.total>0;
+ $("cur").textContent=s.cur;$("best").textContent=s.best;$("total").textContent=s.total;
+ $("msg").textContent=(demo?"TUSAALE (ma aha xogtaada): ":"")+(s.cur?(done(today)?"Maalin "+s.cur+" oo xiriir ah. Sii wad!":"Streak-gaagu waa "+s.cur+". Maanta ha jebin."):broken?"Streak-gu wuu jabay. Maanta mar kale ka bilow 1.":"Calaamadda ugu horreysa ayaa streak-ga bilaabaysa.");
+ $("msg").classList.toggle("broken",broken);
+ const first=new Date(today.slice(0,8)+"01T00:00:00Z");first.setUTCMonth(first.getUTCMonth()+mo);
+ const y0=first.getUTCFullYear(),m=first.getUTCMonth(),n=new Date(Date.UTC(y0,m+1,0)).getUTCDate(),g=$("grid");g.textContent="";
+ $("month").textContent=MONTHS[m]+" "+y0;$("next").disabled=mo>=0;
+ for(let i=0;i<(first.getUTCDay()+1)%7;i++)g.append(document.createElement("span"));
+ for(let i=1;i<=n;i++){const k=first.toISOString().slice(0,8)+String(i).padStart(2,"0"),c=document.createElement("div"),y=done(k),miss=!y&&s.first&&k>s.first&&k<today;c.textContent=i;c.className="cal-day"+(y?" prayed":miss?" missed":"")+(k===today?" today":"");c.title=k+(y?": waa tukaday":miss?": lama calaamadin":"");g.append(c)}
+ S.days=real;
+ $("saved").textContent=remote||localOk?where:"Qalabkan xogta ma kaydin karo."}
+function simulate(kind){const today=dayKey(Date.now(),city()[3]);if(kind==="reset"){demo="";mo=0}else{demo=demo||{...S.days};const on=k=>demo[k]?.v===1;
+  if(kind==="add"){let k=today;if(on(k)){while(on(k))k=shift(k,-1)}demo[k]={v:1,t:0}}
+  else{delete demo[today];delete demo[shift(today,-1)];for(let i=2;i<5;i++)demo[shift(today,-i)]={v:1,t:0}}}render()}
+for(const el of document.querySelectorAll("[data-demo]"))el.onclick=()=>simulate(el.dataset.demo);
+$("prev").onclick=()=>{mo--;render()};$("next").onclick=()=>{mo++;render()};
+function mark(v){demo="";const k=dayKey(Date.now(),city()[3]);if(v&&Date.now()<sun(k).fajr)return false;S.days[k]={v,t:Date.now()};save();tick();return true}
+$("check").onclick=()=>mark(1);
+$("undo").onclick=()=>mark(0);
+$("rPray").onclick=()=>{if(mark(1)){stop();snoozeAt=0}else{$("rt").textContent="Fajar weli ma gelin. Sug, kadibna tuko."}};
+$("rSnooze").onclick=()=>{stop();snoozeAt=Date.now()+3e5;tick()};
+$("rStop").onclick=()=>{stop();snoozeAt=0;tick()};
+$("arm").onclick=()=>{armed=!armed;if(armed){audio();chime();wake()}else{snoozeAt=0;lock?.release();stop()}$("arm").textContent=armed?"Dami gambaleelka":"Daar gambaleelka";$("armTag").textContent=armed?"Daaran":"Dansan";$("armTag").className="tag "+(armed?"on":"grey");$("arm").classList.toggle("completed",armed);tick()};
+$("test").onclick=()=>{audio();chime()};
+$("live").onclick=()=>{audio();ring()};
+for(const el of document.querySelectorAll("[data-step]"))el.onclick=()=>{$("adjust").value=(+$("adjust").value||0)+(+el.dataset.step);$("adjust").onchange({target:$("adjust")})};
+for(const c of CITIES)$("city").add(new Option(c[0],c[0]));
+function fill(){for(const k of["city","method","offset","adjust"])$(k).value=S.set[k]}
+for(const k of["city","method","offset","adjust"])$(k).onchange=e=>{S.set[k]=k==="adjust"?Math.max(-60,Math.min(60,Math.round(+e.target.value)||0)):e.target.value;S.setAt=Date.now();fired="";snoozeAt=0;fill();save();shown="";tick()};
+for(const c of CITIES)$("acity").add(new Option(c[0],c[0]));
+$("acity").value=S.set.city;$("acity").onchange=preview;preview();
+function enter(who){S.who=who;S.whoAt=Date.now();S.set.city=$("acity").value;S.setAt=S.whoAt;$("err").hidden=true;shown="";fill();save();tick();scrollTo(0,0)}
+window.useAccount=(id,who,newCity)=>{if(armed)$("arm").click();stop();KEY=id?BASE+"-"+id:BASE;S={set:{city:"Muqdisho",method:"18",offset:"0",adjust:0},setAt:0,days:{},plans:{},who:"",whoAt:0};closePlan();try{merge(JSON.parse(localStorage.getItem(KEY)))}catch{}if(newCity){S.set.city=newCity;S.setAt=Date.now()}if(id){S.who=who;S.whoAt=Date.now();local()}demo="";shown="";fired="";snoozeAt=0;fill();tick();render()};
+$("signup").onsubmit=e=>e.preventDefault();
+$("guest").onclick=()=>enter("Marti");
+$("logout").onclick=async()=>{if(window.fbOut&&KEY!==BASE)await window.fbOut();else{if(armed)$("arm").click();stop();S.who="";S.whoAt=Date.now();save()}scrollTo(0,0)};
+
+let filter="all",open=null,mBeep=null,toastT=0;
+const todayLocal=()=>new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",day:"2-digit"}).format(Date.now());
+function toast(t){$("toast").textContent=t;$("toast").hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$("toast").hidden=true,2800)}
+function change(id,patch){if(!S.plans[id])return;S.plans[id]={...S.plans[id],...patch,t:Date.now()};save()}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(tag==="button")e.type="button";return e}
+function renderPlans(){const day=todayLocal(),all=Object.entries(S.plans).filter(([,p])=>!p.del).sort((a,b)=>a[1].time.localeCompare(b[1].time)),n=all.filter(([,p])=>p.done===day).length;
+ $("pCount").textContent=n+" / "+all.length;$("pBar").style.width=(all.length?n/all.length*100:0)+"%";$("pTotal").textContent=all.length+" qorshe";
+ const box=$("plans");box.textContent="";
+ for(const[id,p]of all){const d=p.done===day;if(filter==="done"&&!d||filter==="wait"&&d)continue;
+  const card=el("div","plan"+(d?" done":"")),t=el("button","tick",d?"✓":""),body=el("div","body"),chips=el("div","chips"),tr=el("button","try","🔔 Tijaabi Xusuusinta"),x=el("button","del","✕");
+  t.setAttribute("aria-label","Calaamadee");x.setAttribute("aria-label","Tirtir");
+  t.onclick=()=>{change(id,{done:d?"":day});if(!d)toast("Qorshaha waa la dhammeeyay ✓")};
+  tr.onclick=()=>{audio();alertPlan(id)};x.onclick=()=>{change(id,{del:true});toast("Qorshaha waa la tirtiray")};
+  chips.append(el("span","","⏰ "+p.time),el("span","",p.cat));body.append(el("h3","",p.title));if(p.note)body.append(el("p","",p.note));body.append(chips,tr);card.append(t,body,x);box.append(card)}
+ if(!box.children.length)box.append(el("div","empty",all.length?"Qaybtan waxba kuma jiraan.":"Weli qorshe ma lihid. Ku dar kan ugu horreeya."))}
+function closePlan(){clearInterval(mBeep);open=null;$("remind").hidden=true}
+function alertPlan(id){const p=S.plans[id];closePlan();open=id;$("mTitle").textContent=p.title;$("mText").textContent=(p.note?p.note+" ":"")+"("+p.time+")";$("remind").hidden=false;let n=0;chime();mBeep=setInterval(()=>{if(++n<5)chime();else clearInterval(mBeep)},2500);navigator.vibrate?.([300,200,300])}
+function checkPlans(){if(!S.who||open||beeper)return;const day=todayLocal(),d=new Date(),now=d.getHours()*60+d.getMinutes();
+ for(const[id,p]of Object.entries(S.plans)){const[a,b]=p.time.split(":"),late=now-(a*60+ +b);if(!p.del&&p.remind&&p.done!==day&&p.alerted!==day&&late>=0&&late<5){change(id,{alerted:day});alertPlan(id);break}}}
+$("planForm").onsubmit=e=>{e.preventDefault();const title=$("pTitle").value.trim();$("pErr").hidden=!!title;if(!title)return;if($("pRemind").checked)audio();
+ const time=$("pTime").value||"08:00",d=new Date(),[a,b]=time.split(":"),passed=d.getHours()*60+d.getMinutes()>a*60+ +b;
+ S.plans["p"+Date.now()]={t:Date.now(),title,note:$("pNote").value.trim(),time,cat:$("pCat").value,remind:$("pRemind").checked,done:"",alerted:passed?todayLocal():"",del:false};$("pTitle").value=$("pNote").value="";filter="all";mark_filter();save();toast("Qorshaha waa la kaydiyay 📝")};
+function mark_filter(){for(const b of document.querySelectorAll("[data-f]"))b.classList.toggle("on",b.dataset.f===filter)}
+for(const b of document.querySelectorAll("[data-f]"))b.onclick=()=>{filter=b.dataset.f;mark_filter();renderPlans()};
+for(const b of document.querySelectorAll("[data-v]"))b.onclick=()=>{for(const o of document.querySelectorAll("[data-v]")){o.classList.toggle("on",o===b);$("view-"+o.dataset.v).hidden=o!==b}scrollTo(0,0)};
+$("mDone").onclick=()=>{change(open,{done:todayLocal()});closePlan()};
+$("mClose").onclick=closePlan;
+$("logout").addEventListener("click",closePlan);
+setInterval(checkPlans,1000);
+fill();tick();render();setInterval(tick,1000);
+
+const cv=$("sky-canvas"),cx=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const STARS=Array.from({length:110},()=>[Math.random(),Math.random()*.85,Math.random()*1.3+.3,Math.random()*6.3]);
+function sky(ms){const w=innerWidth,h=innerHeight;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const gr=cx.createLinearGradient(0,0,0,h);gr.addColorStop(0,"#060918");gr.addColorStop(.65,"#0c132d");gr.addColorStop(1,"#2a1830");cx.fillStyle=gr;cx.fillRect(0,0,w,h);
+ cx.fillStyle="#fff";for(const[x,y,r,p]of STARS){cx.globalAlpha=still?.6:.35+.45*Math.abs(Math.sin(ms/1400+p));cx.beginPath();cx.arc(x*w,y*h,r,0,6.3);cx.fill()}cx.globalAlpha=1;if(!still)requestAnimationFrame(sky)}
+sky(0);addEventListener("resize",()=>still&&sky(0));
+</script>
+
+<script type="module">
+// ===== HALKAN KU DHEJI firebaseConfig-gaaga =====
+const firebaseConfig = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  appId: ""
+};
+// ================================================
+const $=id=>document.getElementById(id);
+let up=false,auth=null,F=null,pending=false;
+const say=t=>{$("err").textContent=t;$("err").hidden=!t};
+const MSG={"auth/invalid-credential":"Email-ka ama password-ka waa khalad.","auth/email-already-in-use":"Email-kan akoon ayaa leh. Dooro Gal.","auth/weak-password":"Password-ku ha ka koobnaado ugu yaraan 6 xaraf.","auth/invalid-email":"Email-ka si sax ah u qor.","auth/missing-password":"Geli password-ka.","auth/popup-closed-by-user":"Daaqadda Google waa la xiray.","auth/unauthorized-domain":"Domain-kan ku dar Firebase: Authorized domains.","auth/operation-not-allowed":"Habkan gelitaanka ka daar Firebase.","auth/network-request-failed":"Internet-ka hubi."};
+const fail=e=>say(MSG[e.code]||"Wax baa khaldamay: "+(e.code||e.message));
+function mode(v){up=v;say("");for(const el of document.querySelectorAll(".up"))el.hidden=!v;
+ $("tIn").classList.toggle("on",!v);$("tUp").classList.toggle("on",v);$("forgot").hidden=v;
+ $("wTitle").textContent=v?"Samee akoon cusub":"Ku soo dhowow mar kale";
+ $("wText").textContent=v?"Isdiiwaangeli oo bilow streak-gaaga Salaadda Subax.":"Soo gal akoonkaaga si aad ula socoto streak-gaaga Salaadda Subax.";
+ $("go").textContent=v?"Isdiiwaangeli →":"Soo Gal →";$("pass").autocomplete=v?"new-password":"current-password"}
+$("tIn").onclick=()=>mode(false);$("tUp").onclick=()=>mode(true);
+$("eye").onclick=()=>$("pass").type=$("pass").type==="password"?"text":"password";
+const ready=()=>{if(auth)return true;say(firebaseConfig.apiKey?"Firebase lama soo rari karo. Internet-ka hubi.":"Gelitaanka akoonka weli lama xirin (Firebase). Waxaad ku geli kartaa marti ahaan.");return false};
+const keep=()=>F.setPersistence(auth,$("remember").checked?F.browserLocalPersistence:F.browserSessionPersistence);
+const show=(u,city)=>{window.useAccount(u.uid,u.displayName||u.email.split("@")[0],city);$("pass").value="";say("")};
+$("signup").addEventListener("submit",async()=>{if(!ready())return;const email=$("email").value.trim(),pass=$("pass").value,name=$("name").value.trim();
+ if(up&&!name)return say("Fadlan qor magacaaga.");if(!email||!pass)return say("Geli email-ka iyo password-ka.");
+ $("go").disabled=true;try{await keep();if(up){pending=true;const c=await F.createUserWithEmailAndPassword(auth,email,pass);await F.updateProfile(c.user,{displayName:name});show(c.user,$("acity").value)}else await F.signInWithEmailAndPassword(auth,email,pass)}catch(e){fail(e)}pending=false;$("go").disabled=false});
+$("forgot").onclick=async()=>{if(!ready())return;const email=$("email").value.trim();if(!email)return say("Marka hore qor email-kaaga.");try{await F.sendPasswordResetEmail(auth,email);say("Haddii akoon jiro, email dib-u-dejin ah ayaa loo diray. Eeg inbox-ka iyo spam-ka.")}catch(e){fail(e)}};
+$("google").onclick=async()=>{if(!ready())return;try{await F.signInWithPopup(auth,new F.GoogleAuthProvider())}catch(e){fail(e)}};
+if(firebaseConfig.apiKey){try{
+ const v="https://www.gstatic.com/firebasejs/10.12.2/";
+ const{initializeApp}=await import(v+"firebase-app.js");F=await import(v+"firebase-auth.js");
+ auth=F.getAuth(initializeApp(firebaseConfig));window.fbOut=()=>F.signOut(auth);
+ let was=false;F.onAuthStateChanged(auth,u=>{if(u){was=true;if(!pending)show(u)}else if(was){was=false;window.useAccount("")}});
+}catch{auth=null}}
+</script>
+</body>
+</html>
